@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yenne Vaishnavi — Cloud & Data Engineer</title>
+<meta name="description" content="Portfolio of Yenne Vaishnavi — entry-level Cloud & Data Engineer skilled in AWS, Python, SQL and ETL pipeline development.">
+<meta name="author" content="Yenne Vaishnavi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yenne Vaishnavi — Cloud & Data Engineer">
+<meta property="og:description" content="AWS · Python · SQL · ETL Pipelines — entry-level Cloud & Data Engineering portfolio.">
+<meta property="og:image" content="assets/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yenne Vaishnavi — Cloud & Data Engineer">
+<meta name="twitter:description" content="AWS · Python · SQL · ETL Pipelines — entry-level Cloud & Data Engineering portfolio.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Yenne Vaishnavi",
+  "jobTitle": "Cloud & Data Engineer (Entry-Level)",
+  "email": "yennevaishnavi80@gmail.com",
+  "url": "https://example.com",
+  "sameAs": [
+    "https://linkedin.com/in/vaishnavi-yenne-b296243ba",
+    "https://github.com/yennevaishnavi-80"
+  ],
+  "knowsAbout": ["AWS", "Python", "Java", "SQL", "ETL Pipelines", "Cloud Computing"]
+}
+</script>
+<style>
+:root{
+  --bg:#0A0E14;
+  --surface:#111823;
+  --surface-2:#16202C;
+  --text:#E8EEF4;
+  --muted:#8CA0B3;
+  --border:rgba(255,255,255,0.08);
+  --cyan:#2DD4E8;
+  --amber:#F2A93B;
+  --green:#4ADE80;
+  --shadow:0 20px 50px rgba(0,0,0,0.35);
+  --radius:14px;
+  --maxw:1160px;
+}
+:root[data-theme="light"]{
+  --bg:#F5F7FA;
+  --surface:#FFFFFF;
+  --surface-2:#EEF2F6;
+  --text:#101820;
+  --muted:#55677A;
+  --border:rgba(16,24,32,0.09);
+  --shadow:0 20px 40px rgba(16,24,32,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  transition:background .3s ease,color .3s ease;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--cyan);color:#04141a}
+
+/* Focus visibility */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;
+}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s ease}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-pipe{display:flex;gap:8px}
+.loader-pipe span{width:10px;height:10px;border-radius:50%;background:var(--cyan);animation:pulse 1.2s infinite ease-in-out}
+.loader-pipe span:nth-child(2){background:var(--amber);animation-delay:.15s}
+.loader-pipe span:nth-child(3){background:var(--green);animation-delay:.3s}
+.loader-pipe span:nth-child(4){background:var(--cyan);animation-delay:.45s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.5);opacity:1}}
+
+/* Pipeline progress bar (signature element) */
+#pipeline-bar{position:fixed;top:0;left:0;right:0;height:46px;z-index:1000;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  transform:translateY(0);transition:transform .35s ease,background .3s ease;
+}
+#pipeline-bar.nav-hidden{transform:translateY(-100%)}
+.pipe-track{width:100%;display:flex;gap:2px;padding:0 28px;max-width:var(--maxw);margin:0 auto}
+.pipe-stage{flex:1;position:relative;height:3px;background:var(--border);border-radius:2px;overflow:hidden;cursor:pointer}
+.pipe-stage i{position:absolute;inset:0;background:linear-gradient(90deg,var(--cyan),var(--green));transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+.pipe-stage.active i{transform:scaleX(var(--fill,0))}
+.pipe-stage.done i{transform:scaleX(1);background:var(--green)}
+.pipe-label{position:absolute;top:9px;left:0;font-size:10px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .2s}
+.pipe-stage:hover .pipe-label,.pipe-stage.active .pipe-label{opacity:1;color:var(--text)}
+
+/* Nav */
+header{position:fixed;top:46px;left:0;right:0;z-index:999;transition:top .35s ease,background .3s ease,padding .3s ease}
+#pipeline-bar.nav-hidden ~ header{top:0}
+header .navwrap{max-width:var(--maxw);margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+nav ul{list-style:none;display:flex;gap:30px}
+nav a{font-size:14px;color:var(--muted);position:relative;padding:4px 0;transition:color .2s}
+nav a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--cyan);transition:width .25s}
+nav a:hover,nav a.active{color:var(--text)}
+nav a.active::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.theme-toggle{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)}
+.theme-toggle svg{width:17px;height:17px}
+.menu-btn{display:none;background:none;border:none;color:var(--text);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--cyan);color:#04141a;box-shadow:0 8px 24px rgba(45,212,232,0.25)}
+.btn-primary:hover{box-shadow:0 12px 30px rgba(45,212,232,0.35)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan)}
+
+/* Sections generic */
+section{padding:130px 0 90px;position:relative}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:16px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--cyan)}
+.sec-title{font-size:clamp(28px,4vw,42px);font-weight:700;margin-bottom:18px}
+.sec-sub{color:var(--muted);max-width:560px;margin-bottom:56px;font-size:15.5px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* HERO */
+#hero{padding-top:190px;padding-bottom:80px;min-height:92vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;width:100%}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);letter-spacing:.1em;margin-bottom:22px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5.5vw,60px);line-height:1.05;font-weight:700;margin-bottom:22px}
+.hero h1 .accent{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role-line{font-size:19px;color:var(--muted);margin-bottom:26px;height:28px;display:flex;align-items:center}
+.role-line .cursor{display:inline-block;width:2px;height:20px;background:var(--cyan);margin-left:3px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lede{color:var(--muted);max-width:520px;margin-bottom:34px;font-size:15.5px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+.hero-socials{display:flex;gap:14px}
+.social-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .2s;background:var(--surface)}
+.social-btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.social-btn svg{width:18px;height:18px}
+
+/* Hero pipeline visual */
+.pipeline-visual{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:34px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pipeline-visual::before{content:'';position:absolute;top:-40%;right:-20%;width:260px;height:260px;background:radial-gradient(circle,rgba(45,212,232,.15),transparent 70%);pointer-events:none}
+.pv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.pv-head span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.pv-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);font-family:'JetBrains Mono',monospace}
+.pv-status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.5s infinite}
+.pv-nodes{display:flex;flex-direction:column;gap:0}
+.pv-node{display:flex;align-items:center;gap:16px;padding:14px 0;position:relative}
+.pv-node .idx{width:36px;height:36px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);flex-shrink:0;z-index:2}
+.pv-node.active .idx{background:var(--cyan);color:#04141a;border-color:var(--cyan)}
+.pv-node .info b{display:block;font-size:14.5px;font-weight:600}
+.pv-node .info span{font-size:12px;color:var(--muted)}
+.pv-connector{position:absolute;left:17px;top:50px;width:2px;height:22px;background:var(--border)}
+.pv-connector i{position:absolute;inset:0;background:var(--cyan);transform:scaleY(0);transform-origin:top;animation:flow 3.2s infinite}
+.pv-node:nth-child(2) .pv-connector i{animation-delay:.8s}
+.pv-node:nth-child(3) .pv-connector i{animation-delay:1.6s}
+.pv-node:nth-child(4) .pv-connector i{animation-delay:2.4s}
+@keyframes flow{0%{transform:scaleY(0);opacity:1}45%{transform:scaleY(1);opacity:1}60%{opacity:0}100%{opacity:0;transform:scaleY(1)}}
+.scroll-indicator{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em}
+.scroll-indicator .line{width:1px;height:34px;background:linear-gradient(var(--muted),transparent);animation:scrolldown 1.8s infinite}
+@keyframes scrolldown{0%{opacity:0;transform:translateY(-6px)}50%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:16px;font-size:15.5px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 16px;text-align:center}
+.stat-card b{font-family:'Space Grotesk',sans-serif;font-size:26px;display:block;color:var(--cyan)}
+.stat-card span{font-size:12px;color:var(--muted)}
+.strength-list{display:flex;flex-direction:column;gap:14px}
+.strength-item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.strength-item .ic{width:34px;height:34px;border-radius:9px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--amber)}
+.strength-item b{font-size:14.5px;display:block;margin-bottom:2px}
+.strength-item span{font-size:13px;color:var(--muted)}
+
+/* Skills */
+.skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 20px;transition:border-color .25s,transform .25s}
+.skill-card:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.skill-card h4{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--text)}
+.skill-card h4 .sw{width:8px;height:8px;border-radius:2px;background:var(--cyan)}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:6px 10px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);transition:all .2s}
+.skill-card:hover .chip{color:var(--text)}
+
+/* Timeline */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--border))}
+.tl-item{position:relative;padding-bottom:44px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-34px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.tl-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 26px}
+.tl-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tl-top h4{font-size:17px}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);background:rgba(242,169,59,.1);padding:4px 10px;border-radius:6px;white-space:nowrap}
+.tl-org{color:var(--cyan);font-size:13.5px;margin-bottom:14px}
+.tl-card ul{padding-left:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:8px}
+
+/* Projects */
+.proj-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.filter-btn{font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .2s}
+.filter-btn:hover{color:var(--text)}
+.filter-btn.active{background:var(--cyan);color:#04141a;border-color:var(--cyan)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.proj-card:hover{transform:translateY(-6px);border-color:var(--cyan)}
+.proj-thumb{height:150px;position:relative;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border-bottom:1px solid var(--border)}
+.proj-thumb svg{width:52px;height:52px;color:var(--cyan);opacity:.8}
+.proj-status{position:absolute;top:12px;right:12px;font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 9px;border-radius:20px;background:rgba(74,222,128,.12);color:var(--green);border:1px solid rgba(74,222,128,.3)}
+.proj-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.proj-body h4{font-size:16.5px;margin-bottom:8px}
+.proj-body p{color:var(--muted);font-size:13.8px;margin-bottom:16px;flex:1}
+.proj-body .chip-row{margin-bottom:16px}
+.proj-links{display:flex;gap:12px}
+.proj-links a{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--muted);transition:color .2s}
+.proj-links a:hover{color:var(--cyan)}
+.proj-links svg{width:15px;height:15px}
+
+/* Education / Certs */
+.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.edu-card,.cert-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 22px;transition:transform .25s,border-color .25s}
+.edu-card:hover,.cert-card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.edu-card .ic,.cert-card .ic{width:38px;height:38px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--cyan)}
+.edu-card h4,.cert-card h4{font-size:15.5px;margin-bottom:6px}
+.edu-card .org,.cert-card .org{font-size:13px;color:var(--muted);margin-bottom:12px}
+.score-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 10px;border-radius:6px;background:rgba(45,212,232,.1);color:var(--cyan)}
+.cert-year{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px}
+.contact-info-item{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.contact-info-item .ic{width:42px;height:42px;border-radius:11px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--cyan);flex-shrink:0}
+.contact-info-item b{display:block;font-size:14px}
+.contact-info-item span,.contact-info-item a{font-size:13.5px;color:var(--muted)}
+.contact-info-item a:hover{color:var(--cyan)}
+form{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:30px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12.5px;color:var(--muted)}
+.field input,.field textarea{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:12px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px}
+.field textarea{resize:vertical;min-height:110px}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.form-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:50px 0 30px;margin-top:60px}
+.footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:34px}
+.footer-links{display:flex;gap:26px;flex-wrap:wrap}
+.footer-links a{font-size:13.5px;color:var(--muted)}
+.footer-links a:hover{color:var(--cyan)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:24px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+.back-top{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--surface)}
+.back-top:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* 404 style block (in-page demo) */
+.page-404{display:none}
+
+@media(max-width:900px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .skill-groups{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:1fr}
+  .card-grid-3{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  nav{display:none}
+  .menu-btn{display:block}
+}
+@media(max-width:560px){
+  section{padding:100px 0 60px}
+  #hero{padding-top:150px}
+  .card-grid-3{grid-template-columns:1fr}
+  .pipe-label{display:none}
+  .stat-row{grid-template-columns:1fr 1fr 1fr;gap:10px}
+}
+
+/* Mobile nav drawer */
+#mobileNav{position:fixed;inset:0;background:var(--bg);z-index:1001;display:flex;flex-direction:column;padding:100px 32px 40px;transform:translateX(100%);transition:transform .3s ease}
+#mobileNav.open{transform:translateX(0)}
+#mobileNav ul{list-style:none;display:flex;flex-direction:column;gap:28px}
+#mobileNav a{font-size:22px;font-family:'Space Grotesk',sans-serif;font-weight:600}
+#mobileNav .close-btn{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--text);cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-pipe"><span></span><span></span><span></span><span></span></div></div>
+
+<!-- Pipeline progress bar (signature element) -->
+<div id="pipeline-bar">
+  <div class="pipe-track">
+    <div class="pipe-stage" data-target="about"><i></i><span class="pipe-label">01 INGEST</span></div>
+    <div class="pipe-stage" data-target="skills"><i></i><span class="pipe-label">02 VALIDATE</span></div>
+    <div class="pipe-stage" data-target="projects"><i></i><span class="pipe-label">03 TRANSFORM</span></div>
+    <div class="pipe-stage" data-target="contact"><i></i><span class="pipe-label">04 LOAD</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="navwrap">
+    <a href="#hero" class="brand"><span class="dot"></span>Vaishnavi</a>
+    <nav>
+      <ul>
+        <li><a href="#about" class="navlink" data-target="about">About</a></li>
+        <li><a href="#skills" class="navlink" data-target="skills">Skills</a></li>
+        <li><a href="#experience" class="navlink" data-target="experience">Experience</a></li>
+        <li><a href="#projects" class="navlink" data-target="projects">Projects</a></li>
+        <li><a href="#education" class="navlink" data-target="education">Education</a></li>
+        <li><a href="#contact" class="navlink" data-target="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobileNav">
+  <button class="close-btn" id="closeMenu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <ul>
+    <li><a href="#about" class="mnavlink">About</a></li>
+    <li><a href="#skills" class="mnavlink">Skills</a></li>
+    <li><a href="#experience" class="mnavlink">Experience</a></li>
+    <li><a href="#projects" class="mnavlink">Projects</a></li>
+    <li><a href="#education" class="mnavlink">Education</a></li>
+    <li><a href="#contact" class="mnavlink">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow">// entry-level cloud &amp; data engineer</div>
+      <h1>Turning raw data into <span class="accent">reliable pipelines.</span></h1>
+      <div class="role-line"><span id="roleText" class="mono">Cloud Engineer</span><span class="cursor"></span></div>
+      <p class="lede">BSc (M.A.C.S) graduate from Nellore, Andhra Pradesh, building hands-on skills in AWS, Python and SQL — with a Cisco-certified foundation in ETL pipeline development, object-oriented programming and data validation.</p>
+      <div class="hero-ctas">
+        </a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+      <div class="hero-socials">
+        <a class="social-btn" href="mailto:yennevaishnavi80@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a>
+        <a class="social-btn" href="https://linkedin.com/in/vaishnavi-yenne-b296243ba" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C3.34 3.5 2 4.84 2 6.48s1.34 2.98 2.98 2.98 2.98-1.34 2.98-2.98S6.62 3.5 4.98 3.5zM2.4 21.5h5.16V8.98H2.4V21.5zM9.5 8.98v12.52h5.16v-6.6c0-1.75.33-3.44 2.5-3.44 2.14 0 2.17 2 2.17 3.55v6.49H24V14.3c0-4.48-.96-7.93-6.2-7.93-2.52 0-4.2 1.38-4.9 2.69h-.07V8.98H9.5z"/></svg></a>
+        <a class="social-btn" href="https://github.com/yennevaishnavi-80" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.01-2.73-.1-.26-.44-1.3.1-2.71 0 0 .83-.27 2.72 1.04a9.28 9.28 0 0 1 4.96 0c1.89-1.31 2.72-1.04 2.72-1.04.54 1.41.2 2.45.1 2.71.63.71 1.01 1.62 1.01 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="pipeline-visual reveal">
+      <div class="pv-head">
+        <span>ETL_PIPELINE.run()</span>
+        <div class="pv-status"><i></i>LIVE</div>
+      </div>
+      <div class="pv-nodes">
+        <div class="pv-node active">
+          <div class="idx">01</div>
+          <div class="info"><b>Ingest</b><span>AWS S3 · Data intake</span></div>
+        </div>
+        <div class="pv-node">
+          <div class="pv-connector"><i></i></div>
+          <div class="idx">02</div>
+          <div class="info"><b>Validate</b><span>QA checks · schema rules</span></div>
+        </div>
+        <div class="pv-node">
+          <div class="pv-connector"><i></i></div>
+          <div class="idx">03</div>
+          <div class="info"><b>Transform</b><span>Python · AWS Glue</span></div>
+        </div>
+        <div class="pv-node">
+          <div class="pv-connector"><i></i></div>
+          <div class="idx">04</div>
+          <div class="info"><b>Load</b><span>RDS / DynamoDB</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>SCROLL</span><div class="line"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow mono">Stage 01 · Ingest</div>
+    <h2 class="sec-title reveal">About Me</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a BSc (M.A.C.S) graduate from Krishna Chaitanya Degree College, building a foundation in cloud computing and data engineering. My focus is on AWS services, Python, and SQL, backed by a Cisco Python Essentials certification.</p>
+        <p>Hands-on with ETL pipeline development, object-oriented programming, and data validation, I've also spent time in client-facing roles — sharpening the communication and attention-to-detail skills that carry directly into QA and IT support work.</p>
+        <p>I'm looking for an entry-level IT role where I can apply cloud computing, programming, and QA fundamentals — and keep building from there.</p>
+        <div class="stat-row">
+          <div class="stat-card"><b>80%</b><span>BSc (M.A.C.S) Score</span></div>
+          <div class="stat-card"><b>2</b><span>Certifications</span></div>
+          <div class="stat-card"><b>4</b><span>Hands-on Projects</span></div>
+        </div>
+      </div>
+      <div class="strength-list reveal">
+        <div class="strength-item">
+          <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div><b>Cloud Fundamentals</b><span>AWS S3, Lambda, Glue, EC2, IAM, RDS/DynamoDB</span></div>
+        </div>
+        <div class="strength-item">
+          <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div><b>ETL &amp; Data Validation</b><span>Building and QA-testing data pipelines</span></div>
+        </div>
+        <div class="strength-item">
+          <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div><b>Attention to Detail</b><span>Compliance verification &amp; systematic review</span></div>
+        </div>
+        <div class="strength-item">
+          <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><b>Client Communication</b><span>CRM-based reporting &amp; technical explanation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow mono">Stage 02 · Validate</div>
+    <h2 class="sec-title reveal">Skills</h2>
+    <p class="sec-sub reveal">Core capabilities validated through certifications and hands-on projects.</p>
+    <div class="skill-groups">
+      <div class="skill-card reveal"><h4><span class="sw"></span>Cloud &amp; DevOps</h4><div class="chip-row"><span class="chip">AWS S3</span><span class="chip">Lambda</span><span class="chip">Glue</span><span class="chip">EC2</span><span class="chip">IAM</span><span class="chip">RDS/DynamoDB</span><span class="chip">Cloud Computing</span></div></div>
+      <div class="skill-card reveal"><h4><span class="sw"></span>Programming Languages</h4><div class="chip-row"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span></div></div>
+      <div class="skill-card reveal"><h4><span class="sw"></span>Web Fundamentals</h4><div class="chip-row"><span class="chip">HTML5</span><span class="chip">CSS3</span></div></div>
+      <div class="skill-card reveal"><h4><span class="sw"></span>Databases</h4><div class="chip-row"><span class="chip">MySQL</span><span class="chip">JDBC</span></div></div>
+      <div class="skill-card reveal"><h4><span class="sw"></span>Data Engineering</h4><div class="chip-row"><span class="chip">ETL Pipelines</span><span class="chip">Data Validation</span><span class="chip">QA</span><span class="chip">OOP</span></div></div>
+      <div class="skill-card reveal"><h4><span class="sw"></span>Tools &amp; Soft Skills</h4><div class="chip-row"><span class="chip">MS Excel</span><span class="chip">CRM Tools</span><span class="chip">Client Communication</span><span class="chip">Attention to Detail</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE + PROJECTS = TRANSFORM -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow mono">Stage 03 · Transform</div>
+    <h2 class="sec-title reveal">Experience</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-top"><h4>Inside Sales Executive — Tele Sales</h4><span class="tl-date mono">May 2025</span></div>
+          <div class="tl-org">Netambit, Bengaluru</div>
+          <ul>
+            <li>Managed client records and interactions using CRM and Excel, strengthening data organization skills relevant to IT support and reporting.</li>
+            <li>Communicated technical product details clearly to non-technical clients, building skills applicable to client-facing IT support.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-top"><h4>Product Checking</h4><span class="tl-date mono">Jul 2023</span></div>
+          <div class="tl-org">BZ Finserv Pvt Ltd — Group of Bankzone, Bengaluru</div>
+          <ul>
+            <li>Verified product and process accuracy against compliance standards, applying rigorous attention to detail transferable to QA testing and data validation.</li>
+            <li>Identified and documented discrepancies through systematic review, mirroring structured troubleshooting used in debugging and pipeline validation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Projects</h2>
+    <p class="sec-sub reveal">A mix of cloud, backend and front-end builds — each one used to practice a specific fundamental.</p>
+    <div class="proj-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="AWS">AWS</button>
+      <button class="filter-btn" data-filter="Python">Python</button>
+      <button class="filter-btn" data-filter="Java">Java</button>
+      <button class="filter-btn" data-filter="HTML5">HTML/CSS</button>
+    </div>
+    <div class="proj-grid" id="projGrid">
+
+      <div class="proj-card reveal" data-tech="AWS Python SQL">
+        <div class="proj-thumb"><span class="proj-status">Completed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 12h6M15 12h6M12 3v6M12 15v6"/></svg></div>
+        <div class="proj-body">
+          <h4>Data Pipeline Development — AWS Cloud Environment</h4>
+          <p>A scalable ETL pipeline automating data ingestion, processing, storage, and analysis on AWS.</p>
+          <div class="chip-row"><span class="chip">S3</span><span class="chip">Glue</span><span class="chip">Lambda</span><span class="chip">EC2</span><span class="chip">RDS/DynamoDB</span><span class="chip">IAM</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/yennevaishnavi-80" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.01-2.73-.1-.26-.44-1.3.1-2.71 0 0 .83-.27 2.72 1.04a9.28 9.28 0 0 1 4.96 0c1.89-1.31 2.72-1.04 2.72-1.04.54 1.41.2 2.45.1 2.71.63.71 1.01 1.62 1.01 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" data-tech="Java">
+        <div class="proj-thumb"><span class="proj-status">Completed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div>
+        <div class="proj-body">
+          <h4>Online Registration System</h4>
+          <p>A validated user registration system with record management, applying object-oriented programming principles.</p>
+          <div class="chip-row"><span class="chip">Java</span><span class="chip">JDBC</span><span class="chip">MySQL</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/yennevaishnavi-80" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.01-2.73-.1-.26-.44-1.3.1-2.71 0 0 .83-.27 2.72 1.04a9.28 9.28 0 0 1 4.96 0c1.89-1.31 2.72-1.04 2.72-1.04.54 1.41.2 2.45.1 2.71.63.71 1.01 1.62 1.01 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" data-tech="HTML5 CSS3">
+        <div class="proj-thumb"><span class="proj-status">Completed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg></div>
+        <div class="proj-body">
+          <h4>5-Star Rating System</h4>
+          <p>A responsive, JavaScript-free star-rating interface built using CSS hover and state-change effects.</p>
+          <div class="chip-row"><span class="chip">HTML5</span><span class="chip">CSS3</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/yennevaishnavi-80" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.01-2.73-.1-.26-.44-1.3.1-2.71 0 0 .83-.27 2.72 1.04a9.28 9.28 0 0 1 4.96 0c1.89-1.31 2.72-1.04 2.72-1.04.54 1.41.2 2.45.1 2.71.63.71 1.01 1.62 1.01 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" data-tech="Python">
+        <div class="proj-thumb"><span class="proj-status">Completed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+        <div class="proj-body">
+          <h4>Binary–Decimal Number Converter</h4>
+          <p>A CLI tool converting numbers between binary and decimal systems, with input validation.</p>
+          <div class="chip-row"><span class="chip">Python</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/yennevaishnavi-80" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.01-2.73-.1-.26-.44-1.3.1-2.71 0 0 .83-.27 2.72 1.04a9.28 9.28 0 0 1 4.96 0c1.89-1.31 2.72-1.04 2.72-1.04.54 1.41.2 2.45.1 2.71.63.71 1.01 1.62 1.01 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + CERTS = LOAD -->
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow mono">Stage 04 · Load</div>
+    <h2 class="sec-title reveal">Education</h2>
+    <div class="card-grid-3">
+      <div class="edu-card reveal">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h4>BSc (M.A.C.S)</h4>
+        <div class="org">Krishna Chaitanya Degree College · 2026</div>
+        <span class="score-badge">80%</span>
+      </div>
+      <div class="edu-card reveal">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h4>Intermediate</h4>
+        <div class="org">Krishna Chaitanya Junior College · 2020</div>
+        <span class="score-badge">59%</span>
+      </div>
+      <div class="edu-card reveal">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h4>SSC</h4>
+        <div class="org">Z.P High School · 2018</div>
+        <span class="score-badge">70%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Certifications</h2>
+    <div class="card-grid-3">
+      <div class="cert-card reveal">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg></div>
+        <h4>Python Essentials 1</h4>
+        <div class="org">Cisco Networking Academy</div>
+        <span class="cert-year">2025</span>
+      </div>
+      <div class="cert-card reveal">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg></div>
+        <h4>Career Edge: Young Professional</h4>
+        <div class="org">TCS iON</div>
+        <span class="cert-year">2025</span>
+      </div>
+      <div class="cert-card reveal">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h4>Languages</h4>
+        <div class="org">English · Hindi · Telugu (Native)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow mono">Output</div>
+    <h2 class="sec-title reveal">Let's Connect</h2>
+    <p class="sec-sub reveal">Open to entry-level cloud, data, and QA roles. Reach out — I reply quickly.</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info-item">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+          <div><b>Email</b><a href="mailto:yennevaishnavi80@gmail.com">yennevaishnavi80@gmail.com</a></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.99.36 1.96.68 2.9a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.18-1.18a2 2 0 0 1 2.11-.45c.94.32 1.91.55 2.9.68A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><b>Phone</b><span>+91 95505 82062</span></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b>Location</b><span>Nellore, Andhra Pradesh, India</span></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M4.98 3.5C3.34 3.5 2 4.84 2 6.48s1.34 2.98 2.98 2.98 2.98-1.34 2.98-2.98S6.62 3.5 4.98 3.5zM2.4 21.5h5.16V8.98H2.4V21.5zM9.5 8.98v12.52h5.16v-6.6c0-1.75.33-3.44 2.5-3.44 2.14 0 2.17 2 2.17 3.55v6.49H24V14.3c0-4.48-.96-7.93-6.2-7.93-2.52 0-4.2 1.38-4.9 2.69h-.07V8.98H9.5z"/></svg><div><b>LinkedIn</b><a href="https://linkedin.com/in/vaishnavi-yenne-b296243ba" target="_blank" rel="noopener">/vaishnavi-yenne-b296243ba</a></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.01-2.73-.1-.26-.44-1.3.1-2.71 0 0 .83-.27 2.72 1.04a9.28 9.28 0 0 1 4.96 0c1.89-1.31 2.72-1.04 2.72-1.04.54 1.41.2 2.45.1 2.71.63.71 1.01 1.62 1.01 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg><div><b>GitHub</b><a href="https://github.com/yennevaishnavi-80" target="_blank" rel="noopener">/yennevaishnavi-80</a></div>
+        </div>
+      </div>
+      <form id="contactForm" class="reveal" onsubmit="return sendMail(event)">
+        <div class="form-row">
+          <div class="field"><label for="fname">Name</label><input id="fname" type="text" required placeholder="Your name"></div>
+          <div class="field"><label for="femail">Email</label><input id="femail" type="email" required placeholder="you@example.com"></div>
+        </div>
+        <div class="field" style="margin-bottom:16px"><label for="fsubject">Subject</label><input id="fsubject" type="text" required placeholder="Let's talk about..."></div>
+        <div class="field" style="margin-bottom:6px"><label for="fmessage">Message</label><textarea id="fmessage" required placeholder="Write your message..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-note">This opens your email app with the message pre-filled — no data is stored or sent anywhere else.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#hero" class="brand"><span class="dot"></span>Vaishnavi.dev</a>
+      <div class="footer-links">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+      <div class="hero-socials">
+        <a class="social-btn" href="mailto:yennevaishnavi80@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a>
+        <a class="social-btn" href="https://linkedin.com/in/vaishnavi-yenne-b296243ba" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C3.34 3.5 2 4.84 2 6.48s1.34 2.98 2.98 2.98 2.98-1.34 2.98-2.98S6.62 3.5 4.98 3.5zM2.4 21.5h5.16V8.98H2.4V21.5zM9.5 8.98v12.52h5.16v-6.6c0-1.75.33-3.44 2.5-3.44 2.14 0 2.17 2 2.17 3.55v6.49H24V14.3c0-4.48-.96-7.93-6.2-7.93-2.52 0-4.2 1.38-4.9 2.69h-.07V8.98H9.5z"/></svg></a>
+        <a class="social-btn" href="https://github.com/yennevaishnavi-80" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.13-4.56-5.03 0-1.11.38-2.02 1.01-2.73-.1-.26-.44-1.3.1-2.71 0 0 .83-.27 2.72 1.04a9.28 9.28 0 0 1 4.96 0c1.89-1.31 2.72-1.04 2.72-1.04.54 1.41.2 2.45.1 2.71.63.71 1.01 1.62 1.01 2.73 0 3.91-2.34 4.77-4.57 5.02.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Yenne Vaishnavi. All rights reserved.</span>
+      <button class="back-top" id="backTop" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Loader */
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hide'),400)});
+
+/* Theme toggle */
+const root=document.documentElement;
+const themeToggle=document.getElementById('themeToggle');
+const themeIcon=document.getElementById('themeIcon');
+const sunPath='<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>';
+const moonPath='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+function applyTheme(t){
+  root.setAttribute('data-theme',t);
+  themeIcon.innerHTML = t==='light' ? sunPath : moonPath;
+  localStorage.setItem('theme',t);
+}
+applyTheme(localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark'));
+themeToggle.addEventListener('click',()=>{
+  applyTheme(root.getAttribute('data-theme')==='light' ? 'dark' : 'light');
+});
+
+/* Mobile nav */
+const menuBtn=document.getElementById('menuBtn'), mobileNav=document.getElementById('mobileNav'), closeMenu=document.getElementById('closeMenu');
+menuBtn.addEventListener('click',()=>mobileNav.classList.add('open'));
+closeMenu.addEventListener('click',()=>mobileNav.classList.remove('open'));
+document.querySelectorAll('.mnavlink').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+
+/* Reveal on scroll */
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* Active nav + hide-on-scroll pipeline bar + section-based pipeline fill */
+const sections=['about','skills','experience','projects','education','contact'].map(id=>document.getElementById(id));
+const navlinks=document.querySelectorAll('.navlink');
+const pipeBar=document.getElementById('pipeline-bar');
+const pipeStages=document.querySelectorAll('.pipe-stage');
+let lastY=window.scrollY;
+
+function currentSection(){
+  let current=null;
+  sections.forEach(sec=>{ if(sec && window.scrollY >= sec.offsetTop - 160) current=sec.id; });
+  return current;
+}
+const stageMap={about:0,skills:1,experience:2,projects:2,education:3,contact:3};
+
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  pipeBar.classList.toggle('nav-hidden', y>lastY && y>200);
+  lastY=y;
+
+  const cur=currentSection();
+  navlinks.forEach(a=>a.classList.toggle('active', a.dataset.target===cur));
+
+  const activeIdx = cur ? stageMap[cur] : -1;
+  pipeStages.forEach((el,i)=>{
+    el.classList.remove('active','done');
+    if(i<activeIdx) el.classList.add('done');
+    if(i===activeIdx){
+      el.classList.add('active');
+      const sec=document.getElementById(el.dataset.target)|| sections.find(s=>s.id===cur);
+      const secEl = document.getElementById(cur);
+      let ratio=0.5;
+      if(secEl){
+        const h=secEl.offsetHeight;
+        const scrolled=y-secEl.offsetTop+200;
+        ratio=Math.min(Math.max(scrolled/h,0),1);
+      }
+      el.style.setProperty('--fill',ratio);
+    }
+  });
+});
+
+pipeStages.forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.getElementById(el.dataset.target).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+/* Role text rotator */
+const roles=['Cloud Engineer','Data Engineer','QA Enthusiast','Python Developer'];
+let ri=0;
+const roleText=document.getElementById('roleText');
+setInterval(()=>{ ri=(ri+1)%roles.length; roleText.textContent=roles[ri]; },2200);
+
+/* Project filter */
+const filterBtns=document.querySelectorAll('.filter-btn');
+const projCards=document.querySelectorAll('.proj-card');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    projCards.forEach(card=>{
+      const show = f==='all' || card.dataset.tech.includes(f);
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+/* Contact form -> mailto */
+function sendMail(e){
+  e.preventDefault();
+  const name=document.getElementById('fname').value;
+  const email=document.getElementById('femail').value;
+  const subject=document.getElementById('fsubject').value;
+  const message=document.getElementById('fmessage').value;
+  const body=`Name: ${name}%0AEmail: ${email}%0A%0A${encodeURIComponent(message)}`;
+  window.location.href=`mailto:yennevaishnavi80@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+  return false;
+}
+
+/* Back to top */
+document.getElementById('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+
+</script>
+</body>
+</html>
